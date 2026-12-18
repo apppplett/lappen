@@ -2101,10 +2101,7 @@ try{const d=JSON.parse(localStorage.getItem('skapapp3')||'null');
   if(d&&Array.isArray(d.projekt))DB=d;
   else{const s=JSON.parse(localStorage.getItem('skapapp2')||'null');
     if(s&&Array.isArray(s.skap)){const [k,...a]=String(s.kund||'').split(',');DB.projekt.push(newProj({kund:k.trim(),adr:a.join(',').trim(),skap:s.skap}))}}}catch(e){}
-if(!DB.projekt.length)DB.projekt=[
-  newProj({kund:'Exempel',adr:'Storgatan 4',upd:Date.now()-36e5,rum:[newRum('Kök',[Object.assign(newSkap('bank'),{namn:'Vid diskhon'}),Object.assign(newSkap('bank'),{B:800,lu:2,namn:'Lådhurts plats'}),Object.assign(newSkap('bank'),{B:400,ho:0,namn:'Mot väggen'})]),newRum('Hall',[Object.assign(newSkap('garderob'),{namn:'Garderob vid dörren'})])]}),
-  newProj({kund:'Andersson',adr:'Björkvägen 12',upd:Date.now()-3*864e5,rum:[newRum('Hall',[Object.assign(newSkap('garderob'),{namn:'Hall'}),Object.assign(newSkap('garderob'),{B:600,lu:1,namn:'Hall, smal'})])]}),
-  newProj({kund:'Lindqvist',adr:'Sjögatan 3',upd:Date.now()-20*864e5,rum:[newRum('Sovrum',[Object.assign(newSkap('garderob'),{B:800,namn:'Sovrum'})])]})];
+
 DB.projekt.forEach(p=>{if(!Array.isArray(p.rum)){p.rum=[{id:uid(),namn:'Rum 1',skap:p.skap||[],wb:p.wb,wo:p.wo,th:p.th||2400,sf:p.sf,sfw:p.sfw,sfh:p.sfh,pg:p.pg}];['skap','wb','wo','th','sf','sfw','sfh','pg'].forEach(k=>delete p[k])}});
 let moreI=-1;
 let PROJ=null,rMore=null,rDel=null;
